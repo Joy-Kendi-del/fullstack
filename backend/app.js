@@ -38,3 +38,4 @@ mongoose.connect(process.env.MONGO_URI).then(()=>{
 }).catch((error)=>{
     console.error(error.message ||"failed to connect to the database")
 })
+export default app
