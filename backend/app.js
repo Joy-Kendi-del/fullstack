@@ -9,7 +9,7 @@ dotenv.config(
     
 )
 const app=express()
-const allowedOrigins=["http://localhost:5173"]
+const allowedOrigins=["http://localhost:5173","https://fullstack-eight-sooty.vercel.app"]
 
 // ,middlewares
  app.use(cors({origin:allowedOrigins}))
