@@ -33,8 +33,8 @@ export default async function handler(req,res){
     try {
         if( mongoose.connection.readyState !==1){
             await mongoose.connect(process.env.MONGO_URI)
-           return app(req,res)
         }
+        return app(req,res)
     } catch (error) {
         console.error("database error:",error.message)
         return res.status(500).json({
