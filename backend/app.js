@@ -29,28 +29,28 @@ app.get("/",(req,res)=>{
     })
 })
 
-export default async function handler(req,res){
-    try {
-        if( mongoose.connection.readyState !==1){
-            await mongoose.connect(process.env.MONGO_URI)
-        }
-        return app(req,res)
-    } catch (error) {
-        console.error("database error:",error.message)
-        return res.status(500).json({
-            message:"database connection failed"
-        })
+// export default async function handler(req,res){
+//     try {
+//         if( mongoose.connection.readyState !==1){
+//             await mongoose.connect(process.env.MONGO_URI)
+//         }
+//         return app(req,res)
+//     } catch (error) {
+//         console.error("database error:",error.message)
+//         return res.status(500).json({
+//             message:"database connection failed"
+//         })
 
-    }
-}
+//     }
+// }
 
 
-// mongoose.connect(process.env.MONGO_URI).then(()=>{
-//     console.log ("connected to database")
-// //     app.listen(PORT,()=>{
-// //     console.log(`server is running on: http://localhost:${PORT}`)
-// // })
-// }).catch((error)=>{
-//     console.error(error.message ||"failed to connect to the database")
+mongoose.connect(process.env.MONGO_URI).then(()=>{
+    console.log ("connected to database")
+//     app.listen(PORT,()=>{
+//     console.log(`server is running on: http://localhost:${PORT}`)
 // })
-// export default app
+}).catch((error)=>{
+    console.error(error.message ||"failed to connect to the database")
+})
+export default app
