@@ -2,7 +2,7 @@ import express from "express"
 import dotenv  from "dotenv"
 import helmet from 'helmet'
 import morgan from "morgan"
-import mongoose, { connection } from "mongoose"
+import mongoose from "mongoose"
 import { router as productRouter } from "./routes/product.route.js"
 import cors from 'cors'
 dotenv.config(
@@ -47,9 +47,9 @@ export default async function handler(req,res){
 
 // mongoose.connect(process.env.MONGO_URI).then(()=>{
 //     console.log ("connected to database")
-// //     app.listen(PORT,()=>{
-// //     console.log(`server is running on: http://localhost:${PORT}`)
-// // })
+//     app.listen(PORT,()=>{
+//     console.log(`server is running on: http://localhost:${PORT}`)
+// })
 // }).catch((error)=>{
 //     console.error(error.message ||"failed to connect to the database")
 // })
